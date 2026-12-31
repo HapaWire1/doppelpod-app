@@ -12,7 +12,7 @@ export function NavAuth() {
 
   if (loading) {
     return (
-      <div className="h-8 w-16 animate-pulse rounded-md bg-muted" />
+      <div className="h-8 w-16 animate-pulse rounded-md bg-[var(--m-line)]" />
     );
   }
 
@@ -21,20 +21,20 @@ export function NavAuth() {
       <div className="flex items-center gap-3">
         <Link
           href="/dashboard"
-          className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+          className="text-sm text-[var(--m-muted)] transition-colors hover:text-[var(--m-ink)]"
         >
           Dashboard
         </Link>
         <Link
           href="/account"
-          className="hidden text-sm text-muted-foreground transition-colors hover:text-foreground sm:inline"
+          className="hidden text-sm text-[var(--m-muted)] transition-colors hover:text-[var(--m-ink)] sm:inline"
         >
           Account
         </Link>
         <Button
           size="sm"
           variant="outline"
-          className="border-purple-500/30 text-purple-300 hover:bg-purple-500/10"
+          className="h-10 border-[var(--m-line)] bg-transparent text-[var(--m-ink)] hover:bg-[var(--m-card)]"
           onClick={() => signOut()}
         >
           Logout
@@ -47,7 +47,7 @@ export function NavAuth() {
     <>
       <Button
         size="sm"
-        className="bg-gradient-to-r from-purple-600 to-pink-600 text-white border-0 hover:from-purple-700 hover:to-pink-700 transition-all hover:scale-105 hover:shadow-lg hover:shadow-purple-500/30"
+        className="h-10 rounded-none bg-[var(--m-cta)] px-4 text-[var(--m-cta-ink)] hover:bg-[var(--m-cta-hover)]"
         onClick={() => setAuthOpen(true)}
       >
         Login / Signup

@@ -7,5 +7,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/privacy`,       lastModified: new Date(), changeFrequency: "monthly", priority: 0.5 },
     { url: `${base}/terms`,         lastModified: new Date(), changeFrequency: "monthly", priority: 0.5 },
     { url: `${base}/cookie-policy`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.3 },
+    { url: `${base}/llms.txt`,      lastModified: new Date(), changeFrequency: "monthly", priority: 0.2 },
   ];
 }

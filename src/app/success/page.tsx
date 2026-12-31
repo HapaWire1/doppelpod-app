@@ -2,10 +2,8 @@
 
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
-import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { SiteFooter } from "@/components/site-footer";
+import { MarketingFooter } from "@/components/marketing-footer";
 
 function SuccessContent() {
   const params = useSearchParams();
@@ -13,64 +11,52 @@ function SuccessContent() {
   const tierName = tier.charAt(0).toUpperCase() + tier.slice(1);
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
-    <div className="flex flex-1 flex-col items-center justify-center px-4 text-center">
-      <motion.div
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.5 }}
-        className="max-w-md space-y-6"
-      >
-        <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-r from-purple-500 to-pink-500">
-          <svg
-            className="h-10 w-10 text-white"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <polyline points="20 6 9 17 4 12" />
-          </svg>
-        </div>
+    <div className="marketing flex min-h-screen flex-col">
+      <div className="flex flex-1 flex-col items-center justify-center px-4 py-16 text-center">
+        <div className="max-w-md space-y-6">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center bg-[var(--m-cta)] text-[var(--m-cta-ink)]">
+            <svg
+              className="h-8 w-8"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </div>
 
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-          Welcome to{" "}
-          <span className="bg-gradient-to-r from-purple-400 to-pink-500 bg-clip-text text-transparent">
-            {tierName}
-          </span>
-        </h1>
+          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+            Welcome to {tierName}
+          </h1>
 
-        <p className="text-muted-foreground">
-          Your DoppelPod {tierName} plan is now active. You have access to all{" "}
-          {tierName} features including{" "}
-          {tier === "elite"
-            ? "unlimited video avatars and priority rendering. Cowork and multi-platform posting are still coming soon."
-            : "voice generation, twin posts, and video avatars. Videos take 15–60 minutes. Cowork, the virality score, and multi-platform posting are still coming soon."}
-        </p>
-
-        <div className="rounded-lg border border-purple-500/30 bg-purple-950/20 px-4 py-3">
-          <p className="text-sm text-purple-300">
-            <span className="font-semibold">{tierName}</span> plan active
+          <p className="text-[var(--m-muted)]">
+            Your DoppelPod {tierName} plan is now active. You have access to all{" "}
+            {tierName} features including{" "}
+            {tier === "elite"
+              ? "unlimited video avatars and priority rendering. Cowork and multi-platform posting are still coming soon."
+              : "voice generation, twin posts, and video avatars. Videos take 15–60 minutes. Cowork, the virality score, and multi-platform posting are still coming soon."}
           </p>
-        </div>
 
-        <div className="flex flex-col gap-3 pt-2">
-          <Link href="/#demo">
-            <Button className="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white border-0 hover:from-purple-700 hover:to-pink-700">
+          <div className="marketing-card px-4 py-3">
+            <p className="text-sm">
+              <span className="font-semibold">{tierName}</span> plan active
+            </p>
+          </div>
+
+          <div className="flex flex-col gap-3 pt-2">
+            <Link href="/#demo" className="marketing-cta w-full">
               Try Your {tierName} Features
-            </Button>
-          </Link>
-          <Link href="/">
-            <Button variant="outline" className="w-full border-purple-500/30 text-purple-300 hover:bg-purple-500/10">
+            </Link>
+            <Link href="/" className="marketing-cta-secondary w-full">
               Back to Home
-            </Button>
-          </Link>
+            </Link>
+          </div>
         </div>
-      </motion.div>
-    </div>
-    <SiteFooter />
+      </div>
+      <MarketingFooter />
     </div>
   );
 }
@@ -79,8 +65,8 @@ export default function SuccessPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center">
-          <p className="text-muted-foreground">Loading...</p>
+        <div className="marketing flex min-h-screen items-center justify-center">
+          <p className="text-[var(--m-muted)]">Loading...</p>
         </div>
       }
     >

@@ -26,6 +26,29 @@ test("an ended elite trial is expired everywhere, a paid plan is not", async () 
   assert.equal(getEffectiveTier({ tier: "elite", paid_tier: null, comp_tier: "elite", trial_end: past }), "elite");
 });
 
+test("checkout accepts only the exact Stripe price IDs for that plan", async () => {
+  const { isAllowedCheckoutPrice, stripePriceIdFor } = await import("./plans.ts");
+  const proMonthly = stripePriceIdFor("pro", "monthly");
+  const eliteYearly = stripePriceIdFor("elite", "yearly");
+  assert.equal(isAllowedCheckoutPrice("pro", proMonthly), true);
+  assert.equal(isAllowedCheckoutPrice("elite", eliteYearly), true);
+  assert.equal(isAllowedCheckoutPrice("pro", eliteYearly), false);
+  assert.equal(isAllowedCheckoutPrice("elite", proMonthly), false);
+  assert.equal(isAllowedCheckoutPrice("pro", "price_attacker_other"), false);
+  assert.equal(isAllowedCheckoutPrice("trial", proMonthly), false);
+});
+
+test("public demo input is capped and stripped", async () => {
+  const { sanitizeDemoInput, clipDemoOutput, DEMO_MAX_INPUT_CHARS, DEMO_MAX_OUTPUT_CHARS } = await import("./demo-limits.ts");
+  assert.equal(sanitizeDemoInput("").ok, false);
+  assert.equal(sanitizeDemoInput("a".repeat(DEMO_MAX_INPUT_CHARS + 1)).ok, false);
+  const ok = sanitizeDemoInput("  just posted a new vid  ");
+  assert.equal(ok.ok, true);
+  if (ok.ok) assert.equal(ok.text, "just posted a new vid");
+  const clipped = clipDemoOutput("x".repeat(DEMO_MAX_OUTPUT_CHARS + 40));
+  assert.ok(clipped.length <= DEMO_MAX_OUTPUT_CHARS);
+});
+
 test("fallback twin post is a real post, not an echo of the topic", async () => {
   const { writeFallbackTwinPost } = await import("./twin-post.ts");
   const topic = "AI productivity";

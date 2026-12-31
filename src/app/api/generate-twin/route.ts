@@ -15,31 +15,29 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Auth check + email confirmation gate + per-user rate limiting
-    let rateLimitKey = `generate:ip:${req.headers.get("x-forwarded-for") ?? "unknown"}`;
-    try {
-      const supabaseCheck = await createServerSupabaseClient();
-      const { data: { user: authUser } } = await supabaseCheck.auth.getUser();
-      if (authUser) {
-        rateLimitKey = `generate:user:${authUser.id}`;
-        const { data: prof } = await supabaseCheck
-          .from("profiles")
-          .select("email_confirmed")
-          .eq("id", authUser.id)
-          .single();
-        if (prof && !prof.email_confirmed) {
-          return NextResponse.json(
-            { error: "Please confirm your email before generating posts. Check your inbox for a confirmation link." },
-            { status: 403 }
-          );
-        }
-      }
-    } catch {
-      // If auth check fails, continue (allows unauthenticated demo usage)
+    const supabaseCheck = await createServerSupabaseClient();
+    const { data: { user: authUser } } = await supabaseCheck.auth.getUser();
+    if (!authUser) {
+      return NextResponse.json(
+        { error: "Sign in to generate a twin post." },
+        { status: 401 }
+      );
     }
 
-    // Rate limit: 30 generations per hour per user/IP
-    const rl = checkRateLimit(rateLimitKey, 30, 60 * 60 * 1000);
+    const { data: prof } = await supabaseCheck
+      .from("profiles")
+      .select("email_confirmed")
+      .eq("id", authUser.id)
+      .single();
+    if (prof && !prof.email_confirmed) {
+      return NextResponse.json(
+        { error: "Please confirm your email before generating posts. Check your inbox for a confirmation link." },
+        { status: 403 }
+      );
+    }
+
+    // Rate limit: 30 generations per hour per user
+    const rl = checkRateLimit(`generate:user:${authUser.id}`, 30, 60 * 60 * 1000);
     if (!rl.allowed) {
       return NextResponse.json(
         { error: "Too many requests. Please wait before generating again." },

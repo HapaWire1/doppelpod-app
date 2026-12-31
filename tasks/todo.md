@@ -1,18 +1,27 @@
-# Onboarding polish
+# Pass 3 — singularity homepage + P1 security
 
-- [x] Paywall checkout buttons and shared plan copy
-- [x] Coming soon labels for Cowork, virality score, and multi-platform posting
-- [x] Dashboard first-run checklist and empty states
-- [x] Twin post prompt, no-voice messaging, and history save
-- [x] Clear the verification lock without a manual reload
-- [x] Sticky nav, homepage mobile menu, trial banner no longer covered
-- [x] /account, /settings, and /billing
-- [x] Signup trial context, password rules, next step, resend
-- [x] Honest 15–60 minute video copy
-- [x] Tests and production build
+Same branch `cursor/marketing-redesign-390d`. Do not merge. Do not open live DB or Stripe.
+
+## Design
+- [x] Capture pass-2 before screenshots (desktop + phone)
+- [x] Reactive twin orb in hero that responds to typing / demo state
+- [x] Ungated live demo in/under hero (no account)
+- [x] XP/level feature cards with progress bars and unlock states
+- [x] Scroll motion, glow/scanline/particle field, Built by HapaWire
+- [x] Keep Montserrat, conversion CTAs, prices, policy wording
+- [x] prefers-reduced-motion, no phone overflow, sane LCP
+
+## Security
+- [x] Checkout: server allowlist of exact Stripe price IDs from plans
+- [x] generate-twin and cowork require auth
+- [x] Public `/api/demo-generate-twin` with tight limits
+- [x] Upgrade next (and shadcn if needed); audit no critical
+- [x] Account delete: video_jobs + voice-samples storage objects
+
+## Ship
+- [x] Tests, lint, build
+- [x] After screenshots including demo in use
+- [ ] Push, refresh share link, update PR 109 body
 
 ## Review
-
-Plan lists live in `src/lib/plans.ts` and feed the homepage, paywall, checkout modal, and welcome email. Checkout still calls `/api/create-checkout-session` with the existing public price IDs. Unshipped items stay visible only with a coming-soon label. Cowork chat is no longer offered from the composer.
-
-A Vercel preview was not deployed from this environment: team project details returned 403 and no Vercel token was available. Pushing the branch should still create a Git preview if the Git integration is connected.
+Homepage now opens on a reactive twin orb and an ungated text demo. Real generate-twin and cowork require a session. Checkout rejects unknown price IDs. `npm audit --omit=dev` reports 0 critical. Live database and Stripe were not opened.
