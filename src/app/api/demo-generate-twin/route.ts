@@ -82,6 +82,21 @@ export async function POST(req: NextRequest) {
       });
       text = sanitizeTwinOutput(message.content[0].type === "text" ? message.content[0].text : "");
       if (!text || looksLikeMetaTwinOutput(text)) {
+        const retry = await client.messages.create({
+          model: "claude-sonnet-5",
+          max_tokens: DEMO_MAX_TOKENS,
+          system: demoTwinSystemPrompt(),
+          messages: [
+            {
+              role: "user",
+              content: `Write only the social post. No advice. No labels.\n\n${parsed.text}`,
+            },
+          ],
+        });
+        text = sanitizeTwinOutput(retry.content[0].type === "text" ? retry.content[0].text : "");
+      }
+      if (!text || looksLikeMetaTwinOutput(text)) {
+        console.warn("[demo-generate-twin] Model output looked like advice; using fallback");
         text = writeFallbackTwinPost(parsed.text, "casual");
         fallback = true;
       }

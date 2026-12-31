@@ -72,24 +72,33 @@ export function writeFallbackTwinPost(
   const professional = tone === "professional";
 
   if (looksLikeQuestion(cleaned)) {
+    const question = spoken.endsWith("?") ? spoken : `${spoken}?`;
     if (professional) {
-      return `${spoken}?\n\nI want a direct answer from people who have already done this. What actually moved the needle?`;
+      return `${question}\n\nI want a direct answer from people who have already done this.`;
     }
-    return `${spoken}?\n\nNeed honest takes, not polite ones. Drop yours below.`;
+    return `${question}\n\nNeed honest takes, not polite ones.`;
   }
 
   if (!looksLikeRoughPost(cleaned)) {
     if (professional) {
-      return `${sentenceCase(cleaned)} is live on my side.\n\nIf this is on your list this week, start with the smallest useful step and ship that first.`;
+      return `${sentenceCase(cleaned)} is the focus this week. Starting with the smallest useful step and shipping that first.`;
     }
-    return `${sentenceCase(cleaned)}.\n\nThat's the whole update. If you're in it too, you already know.`;
+    return `${sentenceCase(cleaned)} is happening. If you're in it too, you already know.`;
   }
 
+  const rewritten = rewriteRoughPost(cleaned, professional);
+  return rewritten;
+}
+
+function rewriteRoughPost(input: string, professional: boolean): string {
+  const spoken = sentenceCase(expandSlang(input)).replace(/[.!?]+$/, "");
   if (professional) {
-    return `${spoken}.\n\nSharing this while it is still fresh. If it is useful, tell me what you would change.`;
+    return `${spoken}. Sharing this while it is still fresh.`;
   }
-
-  return `${spoken}.\n\nThat's the update. Watch it, try it, and tell me what you actually think.`;
+  if (input === input.toUpperCase() && /[A-Z]/.test(input)) {
+    return `${spoken}. Don't sleep on this one.`;
+  }
+  return `${spoken}. Tell me what you actually think.`;
 }
 
 export function twinSystemPrompt(): string {
