@@ -49,13 +49,33 @@ test("public demo input is capped and stripped", async () => {
   assert.ok(clipped.length <= DEMO_MAX_OUTPUT_CHARS);
 });
 
-test("fallback twin post is a real post, not an echo of the topic", async () => {
-  const { writeFallbackTwinPost } = await import("./twin-post.ts");
-  const topic = "AI productivity";
-  const post = writeFallbackTwinPost(topic, "neutral");
-  assert.notEqual(post.trim(), topic);
-  assert.ok(!post.startsWith(`"${topic}"`));
-  assert.ok(!post.includes("10x more magnetic"));
-  assert.ok(post.length > topic.length + 40);
-  assert.ok(post.toLowerCase().includes("post"));
+test("fallback twin post is a real post, not writing advice", async () => {
+  const { writeFallbackTwinPost, looksLikeMetaTwinOutput } = await import("./twin-post.ts");
+  const samples = [
+    "just posted a new vid lmk what u think",
+    "AI productivity",
+    "launch",
+    "Should we ship this Friday?",
+    "WE ARE SO BACK",
+  ];
+  for (const input of samples) {
+    const post = writeFallbackTwinPost(input, "casual");
+    assert.notEqual(post.trim().toLowerCase(), input.trim().toLowerCase());
+    assert.ok(!post.includes(`"${input}"`));
+    assert.ok(!post.toLowerCase().includes("never get past the subject line"));
+    assert.ok(!post.toLowerCase().includes("here is a version you can publish"));
+    assert.ok(!post.toLowerCase().includes("writing advice"));
+    assert.equal(looksLikeMetaTwinOutput(post), false);
+    assert.ok(post.length > 20);
+  }
+});
+
+test("meta twin output is detected and stripped", async () => {
+  const { looksLikeMetaTwinOutput, sanitizeTwinOutput } = await import("./twin-post.ts");
+  assert.equal(
+    looksLikeMetaTwinOutput("Most posts about just posted a new vid never get past the subject line."),
+    true
+  );
+  assert.equal(looksLikeMetaTwinOutput("New video just dropped. Tell me what you think."), false);
+  assert.equal(sanitizeTwinOutput('"New video just dropped."'), "New video just dropped.");
 });

@@ -1,7 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import Anthropic from "@anthropic-ai/sdk";
 import { checkRateLimit } from "@/lib/rate-limit";
-import { twinSystemPrompt, writeFallbackTwinPost } from "@/lib/twin-post";
+import {
+  demoTwinSystemPrompt,
+  looksLikeMetaTwinOutput,
+  sanitizeTwinOutput,
+  writeFallbackTwinPost,
+} from "@/lib/twin-post";
 import {
   DEMO_GLOBAL_PER_DAY,
   DEMO_IP_PER_DAY,
@@ -60,24 +65,39 @@ export async function POST(req: NextRequest) {
     let fallback = false;
     const apiKey = process.env.ANTHROPIC_API_KEY;
     if (!apiKey) {
-      text = writeFallbackTwinPost(parsed.text, "neutral");
+      text = writeFallbackTwinPost(parsed.text, "casual");
       fallback = true;
     } else {
       const client = new Anthropic({ apiKey });
       const message = await client.messages.create({
         model: "claude-sonnet-5",
         max_tokens: DEMO_MAX_TOKENS,
-        system: twinSystemPrompt(),
+        system: demoTwinSystemPrompt(),
         messages: [
           {
             role: "user",
-            content: `Source:\n\n${parsed.text}\n\nWrite a short demo post now. Keep it under 80 words.`,
+            content: `Rewrite this into one ready-to-publish social post. Output only the post.\n\n${parsed.text}`,
           },
         ],
       });
-      text = message.content[0].type === "text" ? message.content[0].text.trim() : "";
-      if (!text) {
-        text = writeFallbackTwinPost(parsed.text, "neutral");
+      text = sanitizeTwinOutput(message.content[0].type === "text" ? message.content[0].text : "");
+      if (!text || looksLikeMetaTwinOutput(text)) {
+        const retry = await client.messages.create({
+          model: "claude-sonnet-5",
+          max_tokens: DEMO_MAX_TOKENS,
+          system: demoTwinSystemPrompt(),
+          messages: [
+            {
+              role: "user",
+              content: `Write only the social post. No advice. No labels.\n\n${parsed.text}`,
+            },
+          ],
+        });
+        text = sanitizeTwinOutput(retry.content[0].type === "text" ? retry.content[0].text : "");
+      }
+      if (!text || looksLikeMetaTwinOutput(text)) {
+        console.warn("[demo-generate-twin] Model output looked like advice; using fallback");
+        text = writeFallbackTwinPost(parsed.text, "casual");
         fallback = true;
       }
     }
