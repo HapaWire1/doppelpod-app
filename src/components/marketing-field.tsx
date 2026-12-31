@@ -14,7 +14,8 @@ export function MarketingField() {
 
     let frame = 0;
     let raf = 0;
-    const dots = Array.from({ length: 28 }, (_, i) => ({
+    const count = window.innerWidth < 640 ? 16 : 28;
+    const dots = Array.from({ length: count }, (_, i) => ({
       x: (i * 97) % 1000,
       y: (i * 53) % 700,
       r: 1 + (i % 3) * 0.4,
@@ -55,6 +56,7 @@ export function MarketingField() {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
       <div className="marketing-grid" />
+      <div className="marketing-scanlines" />
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
     </div>
   );

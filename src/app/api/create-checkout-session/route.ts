@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createServerSupabaseClient } from "@/lib/supabase-server";
 import { isTesterEmail } from "@/lib/comp-access";
 import { checkRateLimit } from "@/lib/rate-limit";
+import { isAllowedCheckoutPrice } from "@/lib/plans";
 
 export async function POST(req: NextRequest) {
   try {
@@ -20,8 +21,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Invalid tier." }, { status: 400 });
     }
 
-    // Validate priceId format (Stripe price IDs start with "price_")
-    if (typeof priceId !== "string" || !priceId.startsWith("price_")) {
+    // Allow only the exact Stripe price IDs for the selected plan.
+    if (!isAllowedCheckoutPrice(tier, priceId)) {
       return NextResponse.json({ error: "Invalid priceId." }, { status: 400 });
     }
 

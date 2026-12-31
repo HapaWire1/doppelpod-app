@@ -1,18 +1,8 @@
-import type { BillingPeriod } from "@/lib/plans";
+import { stripePriceIdFor, type BillingPeriod } from "@/lib/plans";
 
 /** Existing Stripe price IDs. Do not invent new prices here. */
 export function priceIdFor(tier: string, billingPeriod: BillingPeriod): string {
-  const key = tier.toLowerCase();
-  const monthly: Record<string, string> = {
-    pro: process.env.NEXT_PUBLIC_STRIPE_PRO_PRICE_ID || "price_pro_placeholder",
-    elite: process.env.NEXT_PUBLIC_STRIPE_ELITE_PRICE_ID || "price_elite_placeholder",
-  };
-  const yearly: Record<string, string> = {
-    pro: process.env.NEXT_PUBLIC_STRIPE_YEARLY_PRO_PRICE_ID || "price_yearly_pro_placeholder",
-    elite: process.env.NEXT_PUBLIC_STRIPE_YEARLY_ELITE_PRICE_ID || "price_yearly_elite_placeholder",
-  };
-  const table = billingPeriod === "yearly" ? yearly : monthly;
-  return table[key] || "";
+  return stripePriceIdFor(tier, billingPeriod);
 }
 
 export async function startStripeCheckout(tier: string, billingPeriod: BillingPeriod) {

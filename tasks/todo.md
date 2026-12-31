@@ -1,15 +1,27 @@
-# Marketing redesign
+# Pass 3 — singularity homepage + P1 security
 
-Public pages only. Signed-in product, auth, payments, APIs, and schema stay untouched.
+Same branch `cursor/marketing-redesign-390d`. Do not merge. Do not open live DB or Stripe.
 
-## Plan
+## Design
+- [x] Capture pass-2 before screenshots (desktop + phone)
+- [x] Reactive twin orb in hero that responds to typing / demo state
+- [x] Ungated live demo in/under hero (no account)
+- [x] XP/level feature cards with progress bars and unlock states
+- [x] Scroll motion, glow/scanline/particle field, Built by HapaWire
+- [x] Keep Montserrat, conversion CTAs, prices, policy wording
+- [x] prefers-reduced-motion, no phone overflow, sane LCP
 
-- [x] Settle visual direction distinct from current purple template, hapawire.com, and yellowbots.org
-- [x] Redesign home/landing, pricing, demo, legal, success, and reset-password chrome
-- [x] Keep plan names, prices, CTAs, checkout, signup/login, and coming-soon labels
-- [x] SEO/AEO: titles, meta, JSON-LD, llms.txt
-- [x] Build, tests, before/after screenshots, PR with Vercel preview
+## Security
+- [x] Checkout: server allowlist of exact Stripe price IDs from plans
+- [x] generate-twin and cowork require auth
+- [x] Public `/api/demo-generate-twin` with tight limits
+- [x] Upgrade next (and shadcn if needed); audit no critical
+- [x] Account delete: video_jobs + voice-samples storage objects
+
+## Ship
+- [x] Tests, lint, build
+- [x] After screenshots including demo in use
+- [ ] Push, refresh share link, update PR 109 body
 
 ## Review
-
-Marketing pages now use a light mineral/ink system with a rose CTA, Montserrat, and a twin-draft hero. Product routes keep the existing dark tokens. Trial signup, login, Go Pro checkout notice, and yearly pricing were exercised locally. Dashboard, account, APIs, and Stripe were not changed.
+Homepage now opens on a reactive twin orb and an ungated text demo. Real generate-twin and cowork require a session. Checkout rejects unknown price IDs. `npm audit --omit=dev` reports 0 critical. Live database and Stripe were not opened.

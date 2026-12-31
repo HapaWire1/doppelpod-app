@@ -6,29 +6,28 @@ import { checkRateLimit } from "@/lib/rate-limit";
 
 export async function POST(req: NextRequest) {
   try {
-    // Tier gate
     const supabase = await createServerSupabaseClient();
     const { data: { user } } = await supabase.auth.getUser();
-    let coworkVoiceChat = false;
-    if (user) {
-      const access = await checkFeatureAccess(supabase, user.id, "cowork");
-      if (!access.allowed) {
-        return NextResponse.json({ error: access.error, gated: true }, { status: 403 });
-      }
-      coworkVoiceChat = access.coworkVoiceChat ?? false;
-
-      // Rate limit: 60 cowork messages per hour per user
-      const rl = checkRateLimit(`cowork:${user.id}`, 60, 60 * 60 * 1000);
-      if (!rl.allowed) {
-        return NextResponse.json(
-          { error: "Too many requests. Please wait before sending more messages." },
-          { status: 429 }
-        );
-      }
-
-      // Increment usage
-      await incrementUsage(supabase, user.id, "cowork").catch(() => {});
+    if (!user) {
+      return NextResponse.json({ error: "Sign in to use Cowork." }, { status: 401 });
     }
+
+    const access = await checkFeatureAccess(supabase, user.id, "cowork");
+    if (!access.allowed) {
+      return NextResponse.json({ error: access.error, gated: true }, { status: 403 });
+    }
+    const coworkVoiceChat = access.coworkVoiceChat ?? false;
+
+    // Rate limit: 60 cowork messages per hour per user
+    const rl = checkRateLimit(`cowork:${user.id}`, 60, 60 * 60 * 1000);
+    if (!rl.allowed) {
+      return NextResponse.json(
+        { error: "Too many requests. Please wait before sending more messages." },
+        { status: 429 }
+      );
+    }
+
+    await incrementUsage(supabase, user.id, "cowork").catch(() => {});
 
     const { messages, script, creatorStyle } = await req.json();
 

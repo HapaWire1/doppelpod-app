@@ -1,16 +1,17 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { Mic, PenLine, Share2, TrendingUp } from "lucide-react";
+import { Lock, Mic, PenLine, Share2, TrendingUp, Unlock } from "lucide-react";
 import { CheckoutModal } from "@/components/checkout-modal";
 import { AuthModal, type AuthNotice } from "@/components/auth-modal";
-import { GenerateWidget } from "@/components/generate-widget";
 import { NavAuth } from "@/components/nav-auth";
 import { MobileNavDrawer } from "@/components/mobile-nav-drawer";
 import { FeedbackModal } from "@/components/feedback-modal";
 import { MarketingFooter } from "@/components/marketing-footer";
 import { MarketingField } from "@/components/marketing-field";
-import { AuthGate } from "@/components/auth-gate";
+import { LiveTwinDemo } from "@/components/live-twin-demo";
+import { TwinOrb, type TwinOrbState } from "@/components/twin-orb";
+import { ScrollReveal } from "@/components/scroll-reveal";
 import { useAuth } from "@/components/auth-provider";
 import {
   ELITE_FEATURES,
@@ -31,6 +32,9 @@ const features = [
       "Clone your unique voice and tone. Your AI twin writes exactly like you — your slang, your rhythm, your vibe.",
     icon: Mic,
     level: "Live",
+    xp: "240 XP",
+    progress: 100,
+    unlocked: true,
     example: (
       <div className="space-y-3">
         <div>
@@ -51,6 +55,9 @@ const features = [
     icon: PenLine,
     comingSoon: true,
     level: "Coming soon",
+    xp: "80 XP",
+    progress: 18,
+    unlocked: false,
     example: (
       <div className="space-y-2">
         <p className="mb-3 text-sm text-[var(--m-muted)]">While you were away</p>
@@ -67,6 +74,9 @@ const features = [
     icon: TrendingUp,
     comingSoon: true,
     level: "Coming soon",
+    xp: "60 XP",
+    progress: 12,
+    unlocked: false,
     example: (
       <div className="space-y-2">
         <p className="mb-3 text-sm text-[var(--m-muted)]">Post score: <span className="font-semibold">84/100</span></p>
@@ -82,6 +92,9 @@ const features = [
     icon: Share2,
     comingSoon: true,
     level: "Coming soon",
+    xp: "90 XP",
+    progress: 22,
+    unlocked: false,
     example: (
       <div className="space-y-3">
         <p className="text-[var(--m-muted)]">
@@ -172,6 +185,8 @@ export default function Home() {
   const [checkoutTier, setCheckoutTier] = useState<{ tier: string; price: string; features: string[]; billingPeriod: "monthly" | "yearly" }>({ tier: "", price: "", features: [], billingPeriod: "monthly" });
   const [activePlan, setActivePlan] = useState<string | null>(null);
   const [billingPeriod, setBillingPeriod] = useState<"monthly" | "yearly">("monthly");
+  const [orbState, setOrbState] = useState<TwinOrbState>("idle");
+  const [orbIntensity, setOrbIntensity] = useState(0);
   const pendingCheckout = useRef<{ tier: string; price: string; features: string[]; billingPeriod: "monthly" | "yearly" } | null>(null);
 
   useEffect(() => {
@@ -258,11 +273,12 @@ export default function Home() {
       </nav>
 
       <main id="content" className="marketing-main">
-        <section className="relative overflow-hidden px-4 py-12 sm:py-20">
+        <section className="relative overflow-hidden px-4 py-12 sm:py-16" id="demo">
           <MarketingField />
-          <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+          <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
             <div>
-              <p className="marketing-label">Now in Early Access</p>
+              <p className="marketing-credit">Built by HapaWire</p>
+              <p className="marketing-label mt-4">Now in Early Access</p>
               <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
                 Your AI Twin
                 <br />
@@ -280,7 +296,7 @@ export default function Home() {
                     type="button"
                     className="marketing-cta-secondary w-full sm:w-auto"
                     onClick={() => {
-                      document.getElementById("demo")?.scrollIntoView({ behavior: "smooth" });
+                      document.getElementById("twin-demo-input")?.focus();
                     }}
                   >
                     Try Demo
@@ -290,23 +306,29 @@ export default function Home() {
               <p className="mt-3 text-sm text-[var(--m-muted)]">No card required. You copy the draft and decide what goes live.</p>
             </div>
 
-            <div className="marketing-card p-5 sm:p-6">
-              <p className="marketing-label">Twin draft</p>
-              <p className="mt-4 text-sm text-[var(--m-muted)]">You wrote</p>
-              <p className="mt-2 text-base leading-relaxed text-[var(--m-muted)]">
-                &ldquo;just posted a new vid lmk what u think&rdquo;
-              </p>
-              <div className="my-5 h-px bg-[var(--m-line)]" />
-              <p className="text-sm font-medium text-[var(--m-twin)]">Your twin wrote</p>
-              <p className="mt-2 text-lg leading-relaxed">
-                &ldquo;New video just dropped. This one&apos;s different — watch it and let me know.&rdquo;
-              </p>
+            <div className="flex flex-col items-center gap-5">
+              <div className="order-2 lg:order-1">
+                <TwinOrb state={orbState} intensity={orbIntensity} />
+              </div>
+              <div className="order-1 w-full lg:order-2">
+                <LiveTwinDemo
+                  onActivity={(state, length) => {
+                    setOrbState(state);
+                    setOrbIntensity(length);
+                  }}
+                />
+              </div>
             </div>
+          </div>
+          <div className="relative z-10 mx-auto mt-8 max-w-6xl">
+            <button type="button" className="marketing-cta" onClick={startTrial}>
+              {trialLabel}
+            </button>
           </div>
         </section>
 
         <section className="border-t border-[var(--m-line)] px-4 py-16 sm:py-20">
-          <div className="mx-auto max-w-6xl">
+          <ScrollReveal className="mx-auto max-w-6xl">
             <p className="marketing-label">Create your twin</p>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Three steps to start</h2>
             <ol className="mt-8 grid gap-4 md:grid-cols-3">
@@ -325,11 +347,11 @@ export default function Home() {
             <button type="button" className="marketing-cta mt-8" onClick={startTrial}>
               {trialLabel}
             </button>
-          </div>
+          </ScrollReveal>
         </section>
 
         <section className="scroll-mt-20 border-t border-[var(--m-line)] px-4 py-16 sm:py-24" id="features">
-          <div className="mx-auto max-w-6xl">
+          <ScrollReveal className="mx-auto max-w-6xl">
             <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
               Everything your AI twin needs
             </h2>
@@ -340,15 +362,23 @@ export default function Home() {
               {features.map((feature) => {
                 const Icon = feature.icon;
                 return (
-                  <article key={feature.title} className="marketing-card p-5 sm:p-6">
+                  <article key={feature.title} className={`marketing-card p-5 sm:p-6 ${feature.unlocked ? "" : "xp-locked"}`}>
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-center gap-3">
                         <Icon className="h-5 w-5 text-[var(--m-twin)]" aria-hidden="true" />
                         <h3 className="text-xl font-semibold">{feature.title}</h3>
                       </div>
-                      <span className="shrink-0 border border-[var(--m-line)] px-2 py-1 text-xs font-medium text-[var(--m-muted)]">
-                        {feature.level}
+                      <span className="inline-flex shrink-0 items-center gap-1 border border-[var(--m-line)] px-2 py-1 text-xs font-medium text-[var(--m-muted)]">
+                        {feature.unlocked ? <Unlock className="h-3 w-3" aria-hidden="true" /> : <Lock className="h-3 w-3" aria-hidden="true" />}
+                        {feature.unlocked ? "Unlocked" : "Locked"}
                       </span>
+                    </div>
+                    <div className="mt-4 flex items-center justify-between text-xs text-[var(--m-muted)]">
+                      <span>{feature.level}</span>
+                      <span>{feature.xp}</span>
+                    </div>
+                    <div className="xp-track mt-2" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={feature.progress} aria-label={`${feature.title} progress`}>
+                      <div className="xp-fill" style={{ width: `${feature.progress}%` }} />
                     </div>
                     <p className="mt-3 text-sm leading-relaxed text-[var(--m-muted)] sm:text-base">
                       {feature.description}
@@ -360,44 +390,11 @@ export default function Home() {
                 );
               })}
             </div>
-          </div>
-        </section>
-
-        <section className="scroll-mt-20 border-t border-[var(--m-line)] px-4 py-16 sm:py-24" id="demo">
-          <div className="mx-auto max-w-2xl">
-            <p className="marketing-label">Live draft</p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-              See your AI twin in action
-            </h2>
-            <p className="mt-3 text-base text-[var(--m-muted)]">
-              Text posts come back in seconds. A talking video takes 15–60 minutes, and we email you when it is ready.
-            </p>
-            <div className="mt-8">
-              <AuthGate>
-                <div className="marketing-card p-4 sm:p-6">
-                  <GenerateWidget placeholder="Type a topic or paste a post..." />
-                </div>
-              </AuthGate>
-            </div>
-            <div className="mt-8">
-              <button type="button" className="marketing-cta" onClick={startTrial}>
-                {trialLabel}
-              </button>
-            </div>
-            <div className="mt-6">
-              <button
-                type="button"
-                onClick={() => setFeedbackOpen(true)}
-                className="text-sm font-medium underline underline-offset-4"
-              >
-                Got feedback? We&apos;d love to hear it.
-              </button>
-            </div>
-          </div>
+          </ScrollReveal>
         </section>
 
         <section className="scroll-mt-20 border-t border-[var(--m-line)] px-4 py-16 sm:py-24" id="pricing">
-          <div className="mx-auto max-w-6xl">
+          <ScrollReveal className="mx-auto max-w-6xl">
             <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
               Simple, transparent pricing
             </h2>
@@ -508,11 +505,11 @@ export default function Home() {
             <button type="button" className="marketing-cta mt-8" onClick={startTrial}>
               {trialLabel}
             </button>
-          </div>
+          </ScrollReveal>
         </section>
 
         <section className="scroll-mt-20 border-t border-[var(--m-line)] px-4 py-16 sm:py-24" id="trust">
-          <div className="mx-auto max-w-6xl">
+          <ScrollReveal className="mx-auto max-w-6xl">
             <p className="marketing-label">You stay in control</p>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Your twin drafts. You decide.</h2>
             <div className="mt-8 grid gap-4 md:grid-cols-2">
@@ -556,11 +553,11 @@ export default function Home() {
                 Read the <a href="/privacy" className="underline underline-offset-2">Privacy Policy</a> and <a href="/terms" className="underline underline-offset-2">Terms</a>.
               </p>
             </div>
-          </div>
+          </ScrollReveal>
         </section>
 
         <section className="border-t border-[var(--m-line)] px-4 py-16 sm:py-20" id="faq">
-          <div className="mx-auto max-w-3xl">
+          <ScrollReveal className="mx-auto max-w-3xl">
             <h2 className="text-3xl font-semibold tracking-tight">Questions before you start</h2>
             <div className="mt-8 space-y-3">
               {faqs.map((item) => (
@@ -570,7 +567,16 @@ export default function Home() {
                 </details>
               ))}
             </div>
-          </div>
+            <div className="mt-6">
+              <button
+                type="button"
+                onClick={() => setFeedbackOpen(true)}
+                className="text-sm font-medium underline underline-offset-4"
+              >
+                Got feedback? We&apos;d love to hear it.
+              </button>
+            </div>
+          </ScrollReveal>
         </section>
 
         <section className="px-4 py-16 sm:py-20">

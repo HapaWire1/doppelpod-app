@@ -21,7 +21,7 @@ export function MarketingFooter() {
         </div>
       </div>
       <div className="mx-auto mt-8 flex max-w-6xl flex-col gap-2 text-xs text-[var(--m-muted)] sm:flex-row sm:justify-between">
-        <p>
+        <p className="marketing-credit">
           Built by{" "}
           <a href="https://hapawire.com" className="underline underline-offset-2 hover:text-[var(--m-ink)]">
             HapaWire

@@ -44,6 +44,36 @@ export function featureLabel(feature: PlanFeature): string {
   return feature.comingSoon ? `${feature.label} (coming soon)` : feature.label;
 }
 
+/**
+ * Exact Stripe price IDs used by checkout. Env vars win; placeholders keep
+ * local/dev checkout working when Stripe is not configured.
+ */
+export const STRIPE_PRICE_IDS = {
+  pro: {
+    monthly: process.env.NEXT_PUBLIC_STRIPE_PRO_PRICE_ID || "price_pro_placeholder",
+    yearly: process.env.NEXT_PUBLIC_STRIPE_YEARLY_PRO_PRICE_ID || "price_yearly_pro_placeholder",
+  },
+  elite: {
+    monthly: process.env.NEXT_PUBLIC_STRIPE_ELITE_PRICE_ID || "price_elite_placeholder",
+    yearly: process.env.NEXT_PUBLIC_STRIPE_YEARLY_ELITE_PRICE_ID || "price_yearly_elite_placeholder",
+  },
+} as const;
+
+export function stripePriceIdFor(tier: string, billingPeriod: BillingPeriod): string {
+  const key = tier.toLowerCase();
+  if (key !== "pro" && key !== "elite") return "";
+  return STRIPE_PRICE_IDS[key][billingPeriod];
+}
+
+/** True only when priceId is one of the two IDs for that exact tier. */
+export function isAllowedCheckoutPrice(tier: string, priceId: unknown): boolean {
+  if (typeof priceId !== "string" || !priceId) return false;
+  const key = tier.toLowerCase();
+  if (key !== "pro" && key !== "elite") return false;
+  const ids = STRIPE_PRICE_IDS[key];
+  return priceId === ids.monthly || priceId === ids.yearly;
+}
+
 export function planPrice(tier: "pro" | "elite", billingPeriod: BillingPeriod): string {
   if (tier === "elite") {
     return billingPeriod === "yearly" ? ELITE_PRICE_YEARLY : ELITE_PRICE_MONTHLY;
