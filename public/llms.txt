@@ -1,0 +1,27 @@
+# DoppelPod
+
+> Your AI Twin Runs Social 24/7. Clone your voice and draft posts in your style. Twin posts come back in seconds. Talking videos take 15–60 minutes — we email you when one is ready.
+
+DoppelPod is operated by Hapawire. New accounts get a 10-day Elite trial. No card required.
+
+## Product
+- Voice cloning and twin posts in your style
+- Talking video avatars (15–60 minutes to process)
+- Cowork, virality score, and multi-platform posting are coming soon
+
+## Pricing
+- Trial: Free. Elite access for 10 days. No card required.
+- Pro: $29/mo or $290/year
+- Elite: $69/mo or $690/year
+- Yearly billing includes 2 months free
+
+## Pages
+- Home: https://www.doppelpod.io/
+- Pricing: https://www.doppelpod.io/#pricing
+- Demo: https://www.doppelpod.io/#demo
+- Terms: https://www.doppelpod.io/terms
+- Privacy: https://www.doppelpod.io/privacy
+- Cookies: https://www.doppelpod.io/cookie-policy
+
+## Contact
+- Support: support@doppelpod.io

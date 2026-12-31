@@ -1,8 +1,6 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Button } from "@/components/ui/button";
 
 const examples = [
   {
@@ -25,13 +23,17 @@ const PAUSE_AFTER_OUTPUT = 2800;
 
 type Phase = "typing-input" | "pause-input" | "typing-output" | "pause-output";
 
-export function DemoTypewriter({ onSignup }: { onSignup: () => void }) {
-  const [exampleIndex, setExampleIndex] = useState(0);
+function TypewriterCard({
+  example,
+  onDone,
+}: {
+  example: (typeof examples)[number];
+  onDone: () => void;
+}) {
   const [phase, setPhase] = useState<Phase>("typing-input");
   const [charIndex, setCharIndex] = useState(0);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  const example = examples[exampleIndex];
   const inputText = phase === "typing-input" || phase === "pause-input" || phase === "typing-output" || phase === "pause-output"
     ? example.input.slice(0, phase === "typing-input" ? charIndex : example.input.length)
     : "";
@@ -40,11 +42,6 @@ export function DemoTypewriter({ onSignup }: { onSignup: () => void }) {
     : phase === "pause-output"
       ? example.output
       : "";
-
-  useEffect(() => {
-    setPhase("typing-input");
-    setCharIndex(0);
-  }, [exampleIndex]);
 
   useEffect(() => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
@@ -62,81 +59,71 @@ export function DemoTypewriter({ onSignup }: { onSignup: () => void }) {
         timeoutRef.current = setTimeout(() => setPhase("pause-output"), PAUSE_AFTER_OUTPUT);
       }
     } else if (phase === "pause-output") {
-      timeoutRef.current = setTimeout(() => setExampleIndex(i => (i + 1) % examples.length), 500);
+      timeoutRef.current = setTimeout(onDone, 500);
     }
 
     return () => { if (timeoutRef.current) clearTimeout(timeoutRef.current); };
-  }, [phase, charIndex, example]);
+  }, [phase, charIndex, example, onDone]);
+
+  return (
+    <div className="overflow-hidden border border-[var(--m-line)] bg-white">
+      <div className="border-b border-[var(--m-line)] p-4 sm:p-5">
+        <p className="mb-2 text-sm font-medium text-[var(--m-muted)]">You wrote</p>
+        <p className="min-h-[2.5rem] text-sm leading-relaxed text-[var(--m-ink)]">
+          {inputText}
+          {phase === "typing-input" && (
+            <span className="ml-0.5 inline-block h-[1em] w-[2px] animate-pulse bg-[var(--m-muted)] align-middle" />
+          )}
+        </p>
+      </div>
+      <div className="p-4 sm:p-5">
+        <p className="mb-2 text-sm font-medium text-[var(--m-twin)]">Your AI twin wrote</p>
+        {(phase === "typing-output" || phase === "pause-output") && (
+          <p className="min-h-[4rem] text-sm leading-relaxed text-[var(--m-ink)]">
+            {outputText}
+            {phase === "typing-output" && (
+              <span className="ml-0.5 inline-block h-[1em] w-[2px] animate-pulse bg-[var(--m-twin)] align-middle" />
+            )}
+          </p>
+        )}
+        {(phase === "typing-input" || phase === "pause-input") && (
+          <div className="flex min-h-[4rem] items-center gap-1.5">
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--m-twin)]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--m-twin)]/70" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--m-twin)]/40" />
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export function DemoTypewriter({ onSignup }: { onSignup: () => void }) {
+  const [exampleIndex, setExampleIndex] = useState(0);
 
   return (
     <div className="space-y-6">
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="rounded-xl border border-purple-500/20 bg-card/60 backdrop-blur overflow-hidden"
-      >
-        {/* Input section */}
-        <div className="p-4 sm:p-5 border-b border-purple-500/10">
-          <p className="mb-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">
-            You wrote
-          </p>
-          <p className="min-h-[2.5rem] text-sm text-muted-foreground leading-relaxed">
-            {inputText}
-            {(phase === "typing-input") && (
-              <span className="inline-block w-[2px] h-[1em] bg-muted-foreground/60 ml-0.5 animate-pulse align-middle" />
-            )}
-          </p>
-        </div>
+      <TypewriterCard
+        key={exampleIndex}
+        example={examples[exampleIndex]}
+        onDone={() => setExampleIndex(i => (i + 1) % examples.length)}
+      />
+      <div className="flex justify-center gap-1.5">
+        {examples.map((_, i) => (
+          <span
+            key={i}
+            className={`h-1 rounded-full transition-all duration-300 ${
+              i === exampleIndex ? "w-4 bg-[var(--m-twin)]" : "w-1 bg-[var(--m-line)]"
+            }`}
+          />
+        ))}
+      </div>
 
-        {/* Output section */}
-        <div className="p-4 sm:p-5">
-          <p className="mb-2 text-xs font-medium uppercase tracking-wider text-purple-400">
-            Your AI twin wrote
-          </p>
-          <AnimatePresence>
-            {(phase === "typing-output" || phase === "pause-output") && (
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className="min-h-[4rem] text-sm leading-relaxed"
-              >
-                {outputText}
-                {phase === "typing-output" && (
-                  <span className="inline-block w-[2px] h-[1em] bg-purple-400/80 ml-0.5 animate-pulse align-middle" />
-                )}
-              </motion.p>
-            )}
-          </AnimatePresence>
-          {(phase === "typing-input" || phase === "pause-input") && (
-            <div className="min-h-[4rem] flex items-center gap-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-purple-400 animate-bounce [animation-delay:0ms]" />
-              <span className="h-1.5 w-1.5 rounded-full bg-purple-400 animate-bounce [animation-delay:150ms]" />
-              <span className="h-1.5 w-1.5 rounded-full bg-purple-400 animate-bounce [animation-delay:300ms]" />
-            </div>
-          )}
-        </div>
-
-        {/* Example indicator dots */}
-        <div className="flex justify-center gap-1.5 pb-3">
-          {examples.map((_, i) => (
-            <span
-              key={i}
-              className={`h-1 rounded-full transition-all duration-300 ${
-                i === exampleIndex ? "w-4 bg-purple-400" : "w-1 bg-purple-500/30"
-              }`}
-            />
-          ))}
-        </div>
-      </motion.div>
-
-      <div className="text-center space-y-2">
-        <p className="text-xs text-muted-foreground">Ready to try for yourself?</p>
-        <Button
-          className="bg-gradient-to-r from-purple-600 to-pink-600 text-white border-0 hover:from-purple-700 hover:to-pink-700"
-          onClick={onSignup}
-        >
+      <div className="space-y-2 text-center">
+        <p className="text-sm text-[var(--m-muted)]">Ready to try for yourself?</p>
+        <button type="button" className="marketing-cta" onClick={onSignup}>
           Create Free Account
-        </Button>
+        </button>
       </div>
     </div>
   );

@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { createBrowserSupabaseClient } from "@/lib/supabase";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { SiteFooter } from "@/components/site-footer";
+import { MarketingFooter } from "@/components/marketing-footer";
 
 export default function ResetPasswordPage() {
   const [password, setPassword] = useState("");
@@ -16,7 +16,6 @@ export default function ResetPasswordPage() {
   const supabase = createBrowserSupabaseClient();
 
   useEffect(() => {
-    // Check if there's already an active session (event may have fired before mount)
     supabase.auth.getSession().then(({ data: { session } }) => {
       if (session) {
         setReady(true);
@@ -59,34 +58,35 @@ export default function ResetPasswordPage() {
 
   if (success) {
     return (
-      <div className="flex min-h-screen flex-col bg-background">
+      <div className="marketing flex min-h-screen flex-col">
         <div className="flex flex-1 items-center justify-center px-4">
-          <div className="w-full max-w-sm space-y-6 rounded-xl border border-purple-500/30 bg-card p-8 text-center">
-            <div className="text-4xl">&#10003;</div>
-            <h1 className="text-xl font-semibold text-foreground">
+          <div className="w-full max-w-sm space-y-6 border border-[var(--m-line)] bg-white p-8 text-center">
+            <div className="text-4xl text-[var(--m-twin)]">&#10003;</div>
+            <h1 className="text-xl font-semibold">
               Password Updated
             </h1>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-[var(--m-muted)]">
               Your password has been reset successfully.
             </p>
-            <Button
+            <button
+              type="button"
               onClick={() => (window.location.href = "/dashboard")}
-              className="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white border-0 hover:from-purple-700 hover:to-pink-700"
+              className="marketing-cta w-full"
             >
               Go to Dashboard
-            </Button>
+            </button>
           </div>
         </div>
-        <SiteFooter />
+        <MarketingFooter />
       </div>
     );
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
+    <div className="marketing flex min-h-screen flex-col">
       <div className="flex flex-1 items-center justify-center px-4">
-        <div className="w-full max-w-sm rounded-xl border border-purple-500/30 bg-card p-8">
-          <h1 className="mb-2 text-xl font-semibold text-foreground">
+        <div className="dark w-full max-w-sm border border-[var(--m-line)] bg-card p-8 text-foreground">
+          <h1 className="mb-2 text-xl font-semibold">
             Set New Password
           </h1>
           <p className="mb-6 text-sm text-muted-foreground">
@@ -106,7 +106,6 @@ export default function ResetPasswordPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 disabled={!ready}
-                className="focus-visible:ring-purple-500/50"
               />
             </div>
 
@@ -120,12 +119,11 @@ export default function ResetPasswordPage() {
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 disabled={!ready}
-                className="focus-visible:ring-purple-500/50"
               />
             </div>
 
             {error && (
-              <p className="rounded-md bg-red-500/10 px-3 py-2 text-xs text-red-400">
+              <p className="bg-red-500/10 px-3 py-2 text-xs text-red-400">
                 {error}
               </p>
             )}
@@ -133,14 +131,14 @@ export default function ResetPasswordPage() {
             <Button
               type="submit"
               disabled={loading || !ready}
-              className="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white border-0 hover:from-purple-700 hover:to-pink-700"
+              className="h-11 w-full rounded-none bg-[var(--m-cta)] text-white hover:bg-[var(--m-cta-hover)]"
             >
               {loading ? "Updating..." : "Update Password"}
             </Button>
           </form>
         </div>
       </div>
-      <SiteFooter />
+      <MarketingFooter />
     </div>
   );
 }
