@@ -78,8 +78,8 @@ export default function RootLayout({
                   "@type": "Organization",
                   name: "DoppelPod",
                   url: "https://www.doppelpod.io",
-                  email: "support@doppelpod.io",
-                  parentOrganization: { "@type": "Organization", name: "Hapawire" },
+                  email: "human@hapawire.com",
+                  parentOrganization: { "@type": "Organization", name: "TJA Enterprises LLC dba HapaWire" },
                 },
                 {
                   "@type": "SoftwareApplication",

@@ -66,7 +66,7 @@ function TypewriterCard({
   }, [phase, charIndex, example, onDone]);
 
   return (
-    <div className="overflow-hidden border border-[var(--m-line)] bg-white">
+    <div className="marketing-card overflow-hidden">
       <div className="border-b border-[var(--m-line)] p-4 sm:p-5">
         <p className="mb-2 text-sm font-medium text-[var(--m-muted)]">You wrote</p>
         <p className="min-h-[2.5rem] text-sm leading-relaxed text-[var(--m-ink)]">

@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
-  <rect width="1200" height="630" fill="#f3f5f4"/>
-  <rect x="0" y="0" width="18" height="630" fill="#be185d"/>
-  <text x="80" y="150" fill="#13201c" font-family="Montserrat, Arial, sans-serif" font-size="28" font-weight="600">DoppelPod</text>
-  <text x="80" y="280" fill="#13201c" font-family="Montserrat, Arial, sans-serif" font-size="64" font-weight="700">Your AI Twin</text>
-  <text x="80" y="360" fill="#13201c" font-family="Montserrat, Arial, sans-serif" font-size="64" font-weight="700">Runs Social 24/7</text>
-  <text x="80" y="440" fill="#4a5853" font-family="Montserrat, Arial, sans-serif" font-size="26">Clone your voice and draft posts in your style.</text>
-  <rect x="80" y="500" width="280" height="56" fill="#be185d"/>
-  <text x="220" y="536" text-anchor="middle" fill="#ffffff" font-family="Montserrat, Arial, sans-serif" font-size="20" font-weight="600">Start Elite Trial</text>
+  <rect width="1200" height="630" fill="#070814"/>
+  <rect x="0" y="0" width="18" height="630" fill="#9b8cff"/>
+  <text x="80" y="150" fill="#9b8cff" font-family="Montserrat, Arial, sans-serif" font-size="28" font-weight="600">DoppelPod</text>
+  <text x="80" y="280" fill="#f4f7ff" font-family="Montserrat, Arial, sans-serif" font-size="58" font-weight="700">Your AI Twin</text>
+  <text x="80" y="360" fill="#f4f7ff" font-family="Montserrat, Arial, sans-serif" font-size="58" font-weight="700">Runs Social 24/7</text>
+  <text x="80" y="440" fill="#b7c0d9" font-family="Montserrat, Arial, sans-serif" font-size="26">Drafts in your style. You stay in control.</text>
+  <rect x="80" y="500" width="320" height="56" fill="#f4f7ff"/>
+  <text x="240" y="536" text-anchor="middle" fill="#070814" font-family="Montserrat, Arial, sans-serif" font-size="20" font-weight="700">Start Elite Trial</text>
 </svg>

@@ -60,7 +60,7 @@ export default function ResetPasswordPage() {
     return (
       <div className="marketing flex min-h-screen flex-col">
         <div className="flex flex-1 items-center justify-center px-4">
-          <div className="w-full max-w-sm space-y-6 border border-[var(--m-line)] bg-white p-8 text-center">
+          <div className="marketing-card w-full max-w-sm space-y-6 p-8 text-center">
             <div className="text-4xl text-[var(--m-twin)]">&#10003;</div>
             <h1 className="text-xl font-semibold">
               Password Updated

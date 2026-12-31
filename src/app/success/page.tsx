@@ -14,7 +14,7 @@ function SuccessContent() {
     <div className="marketing flex min-h-screen flex-col">
       <div className="flex flex-1 flex-col items-center justify-center px-4 py-16 text-center">
         <div className="max-w-md space-y-6">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center bg-[var(--m-cta)] text-white">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center bg-[var(--m-cta)] text-[var(--m-cta-ink)]">
             <svg
               className="h-8 w-8"
               viewBox="0 0 24 24"
@@ -40,7 +40,7 @@ function SuccessContent() {
               : "voice generation, twin posts, and video avatars. Videos take 15–60 minutes. Cowork, the virality score, and multi-platform posting are still coming soon."}
           </p>
 
-          <div className="border border-[var(--m-line)] bg-white px-4 py-3">
+          <div className="marketing-card px-4 py-3">
             <p className="text-sm">
               <span className="font-semibold">{tierName}</span> plan active
             </p>

@@ -34,7 +34,7 @@ export function NavAuth() {
         <Button
           size="sm"
           variant="outline"
-          className="h-10 border-[var(--m-ink)] bg-transparent text-[var(--m-ink)] hover:bg-[var(--m-ink)] hover:text-[var(--m-bg)]"
+          className="h-10 border-[var(--m-line)] bg-transparent text-[var(--m-ink)] hover:bg-[var(--m-card)]"
           onClick={() => signOut()}
         >
           Logout
@@ -47,7 +47,7 @@ export function NavAuth() {
     <>
       <Button
         size="sm"
-        className="h-10 rounded-none bg-[var(--m-cta)] px-4 text-white hover:bg-[var(--m-cta-hover)]"
+        className="h-10 rounded-none bg-[var(--m-cta)] px-4 text-[var(--m-cta-ink)] hover:bg-[var(--m-cta-hover)]"
         onClick={() => setAuthOpen(true)}
       >
         Login / Signup

@@ -9,13 +9,30 @@ export const metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalShell title="Privacy Policy" updated="April 2026">
+    <LegalShell
+      title="Privacy Policy"
+      updated="On merge"
+      summary={
+        <div className="marketing-card mt-8 p-5 sm:p-6">
+          <p className="marketing-label">Plain-English summary</p>
+          <h2 className="mt-2 text-2xl font-semibold">Your data is yours</h2>
+          <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed">
+            <li>We never sell or rent your personal data or content.</li>
+            <li>You own your content, likeness, and voice.</li>
+            <li>You can delete your account and data on request.</li>
+            <li>If DoppelPod or its assets are sold, merged, or acquired, your data may transfer to the new owner, who must honor this policy. We will notify you, and you can delete your data before or after the transfer.</li>
+            <li>We use your information to provide the Service, process payments, and send account emails.</li>
+            <li>Questions: <a href="mailto:human@hapawire.com">human@hapawire.com</a>.</li>
+          </ul>
+        </div>
+      }
+    >
       <section>
         <h2>1. Who We Are</h2>
         <p>
-          DoppelPod is operated by Hapawire. We are committed to protecting your personal information
+          DoppelPod is operated by TJA Enterprises LLC dba HapaWire. We are committed to protecting your personal information
           and your right to privacy. Questions? Contact us at{" "}
-          <a href="mailto:support@doppelpod.io">support@doppelpod.io</a>.
+          <a href="mailto:human@hapawire.com">human@hapawire.com</a>.
         </p>
       </section>
 
@@ -75,7 +92,7 @@ export default function PrivacyPage() {
           <li><strong>Stripe</strong> — payment processing</li>
           <li><strong>Resend</strong> — transactional email delivery</li>
         </ul>
-        <p className="mt-2">We do not sell your personal data to third parties.</p>
+        <p className="mt-2">We never sell or rent your personal data or content to third parties.</p>
       </section>
 
       <section>
@@ -92,7 +109,7 @@ export default function PrivacyPage() {
         <p>You have the right to:</p>
         <ul>
           <li>Access the data we hold about you (use the Export Data feature in your dashboard)</li>
-          <li>Delete your account and all associated data</li>
+              <li>Delete your account and data on request</li>
           <li>Opt out of marketing emails at any time</li>
           <li>Request correction of inaccurate data</li>
         </ul>
@@ -108,7 +125,17 @@ export default function PrivacyPage() {
       </section>
 
       <section>
-        <h2>9. Changes to This Policy</h2>
+        <h2>9. Business Transfers</h2>
+        <p>
+          We never sell or rent your personal data or content. If DoppelPod or its assets are sold,
+          merged, or acquired, user data may transfer to the new owner as part of that transaction.
+          The new owner must honor this Privacy Policy. We will notify you of the transfer, and you
+          can delete your data before or after the transfer.
+        </p>
+      </section>
+
+      <section>
+        <h2>10. Changes to This Policy</h2>
         <p>
           We may update this Privacy Policy from time to time. We will notify you of material changes
           by email. Continued use of the Service after changes are posted constitutes acceptance.

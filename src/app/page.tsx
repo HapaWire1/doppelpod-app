@@ -9,6 +9,7 @@ import { NavAuth } from "@/components/nav-auth";
 import { MobileNavDrawer } from "@/components/mobile-nav-drawer";
 import { FeedbackModal } from "@/components/feedback-modal";
 import { MarketingFooter } from "@/components/marketing-footer";
+import { MarketingField } from "@/components/marketing-field";
 import { AuthGate } from "@/components/auth-gate";
 import { useAuth } from "@/components/auth-provider";
 import {
@@ -29,6 +30,7 @@ const features = [
     description:
       "Clone your unique voice and tone. Your AI twin writes exactly like you — your slang, your rhythm, your vibe.",
     icon: Mic,
+    level: "Live",
     example: (
       <div className="space-y-3">
         <div>
@@ -48,6 +50,7 @@ const features = [
       "Set it and forget it. Your twin posts, replies, and engages autonomously while you focus on what matters.",
     icon: PenLine,
     comingSoon: true,
+    level: "Coming soon",
     example: (
       <div className="space-y-2">
         <p className="mb-3 text-sm text-[var(--m-muted)]">While you were away</p>
@@ -63,9 +66,10 @@ const features = [
       "AI scores every post before it goes live. Only bangers get published. Maximize reach, minimize cringe.",
     icon: TrendingUp,
     comingSoon: true,
+    level: "Coming soon",
     example: (
       <div className="space-y-2">
-        <p className="mb-3 text-sm text-[var(--m-muted)]">Post score: <span className="font-semibold text-[var(--m-ink)]">84/100</span></p>
+        <p className="mb-3 text-sm text-[var(--m-muted)]">Post score: <span className="font-semibold">84/100</span></p>
         <p>Strong hook</p>
         <p>Clear CTA</p>
         <p>Hashtag coverage</p>
@@ -77,6 +81,7 @@ const features = [
     description: "One post. Every platform.",
     icon: Share2,
     comingSoon: true,
+    level: "Coming soon",
     example: (
       <div className="space-y-3">
         <p className="text-[var(--m-muted)]">
@@ -134,10 +139,32 @@ const pricing: Array<{
   },
 ];
 
+const faqs = [
+  {
+    q: "What do I get in the trial?",
+    a: "New accounts get 10 days of Elite access. No card required.",
+  },
+  {
+    q: "How fast is a twin post?",
+    a: "Twin posts come back in seconds. A talking video takes 15–60 minutes, and we email you when it is ready.",
+  },
+  {
+    q: "Does DoppelPod post to my social accounts?",
+    a: "Not today. You copy the draft and publish it yourself. Multi-platform posting is coming soon.",
+  },
+  {
+    q: "What do Pro and Elite cost?",
+    a: "Pro is $29/mo or $290/year. Elite is $69/mo or $690/year. Yearly billing includes 2 months free.",
+  },
+  {
+    q: "Can I cancel?",
+    a: "Yes. You may cancel at any time. Cancellation takes effect at the end of the current billing period.",
+  },
+];
+
 export default function Home() {
   const { user, refreshProfile } = useAuth();
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
-
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [signupOpen, setSignupOpen] = useState(false);
   const [authNotice, setAuthNotice] = useState<AuthNotice>(null);
@@ -165,12 +192,14 @@ export default function Home() {
     }
   }
 
+  const trialLabel = user ? "Try Demo" : "Start 10-Day Elite Trial — Free";
+
   return (
     <div className="marketing">
       <a href="#content" className="marketing-skip">Skip to content</a>
 
-      <nav className="sticky top-0 z-40 w-full border-b border-[var(--m-line)] bg-[var(--m-bg)]/95 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
+      <nav className="sticky top-0 z-40 w-full border-b border-[var(--m-line)] bg-[var(--m-bg)]/90 backdrop-blur">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -191,14 +220,25 @@ export default function Home() {
             <a href="#features" className="hover:text-[var(--m-ink)]">Features</a>
             <a href="#pricing" className="hover:text-[var(--m-ink)]">Pricing</a>
             <a href="#demo" className="hover:text-[var(--m-ink)]">Demo</a>
+            <a href="#trust" className="hover:text-[var(--m-ink)]">Trust</a>
           </div>
-          <NavAuth />
+          <div className="flex items-center gap-2">
+            {!user && (
+              <span className="hidden sm:inline-flex">
+                <button type="button" className="marketing-cta h-10 min-h-10 px-3 text-sm" onClick={startTrial}>
+                  Start trial
+                </button>
+              </span>
+            )}
+            <NavAuth />
+          </div>
         </div>
         <MobileNavDrawer open={mobileNavOpen} onClose={() => setMobileNavOpen(false)}>
           {[
             ["Features", "#features"],
             ["Pricing", "#pricing"],
             ["Demo", "#demo"],
+            ["Trust", "#trust"],
           ].map(([label, href]) => (
             <a
               key={href}
@@ -217,22 +257,23 @@ export default function Home() {
         </MobileNavDrawer>
       </nav>
 
-      <main id="content">
-        <section className="px-4 py-12 sm:py-20">
-          <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+      <main id="content" className="marketing-main">
+        <section className="relative overflow-hidden px-4 py-12 sm:py-20">
+          <MarketingField />
+          <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
             <div>
-              <p className="text-sm font-medium text-[var(--m-twin)]">Now in Early Access</p>
+              <p className="marketing-label">Now in Early Access</p>
               <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
                 Your AI Twin
                 <br />
                 Runs Social 24/7
               </h1>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--m-muted)] sm:text-lg">
-                Clone your voice and draft posts in your style. Twin posts come back in seconds. Talking videos take 15–60 minutes — we email you when one is ready.
+                Your AI twin drafts posts in your style while you live your life. Twin posts come back in seconds. Talking videos take 15–60 minutes — we email you when one is ready.
               </p>
               <div className="mt-8 flex w-full flex-col gap-3 sm:flex-row">
                 <button type="button" className="marketing-cta w-full sm:w-auto" onClick={startTrial}>
-                  {user ? "Try Demo" : "Start 10-Day Elite Trial — Free"}
+                  {trialLabel}
                 </button>
                 {!user && (
                   <button
@@ -246,10 +287,12 @@ export default function Home() {
                   </button>
                 )}
               </div>
+              <p className="mt-3 text-sm text-[var(--m-muted)]">No card required. You copy the draft and decide what goes live.</p>
             </div>
 
-            <div className="border border-[var(--m-line)] bg-white p-5 sm:p-6">
-              <p className="text-sm text-[var(--m-muted)]">You wrote</p>
+            <div className="marketing-card p-5 sm:p-6">
+              <p className="marketing-label">Twin draft</p>
+              <p className="mt-4 text-sm text-[var(--m-muted)]">You wrote</p>
               <p className="mt-2 text-base leading-relaxed text-[var(--m-muted)]">
                 &ldquo;just posted a new vid lmk what u think&rdquo;
               </p>
@@ -259,6 +302,29 @@ export default function Home() {
                 &ldquo;New video just dropped. This one&apos;s different — watch it and let me know.&rdquo;
               </p>
             </div>
+          </div>
+        </section>
+
+        <section className="border-t border-[var(--m-line)] px-4 py-16 sm:py-20">
+          <div className="mx-auto max-w-6xl">
+            <p className="marketing-label">Create your twin</p>
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Three steps to start</h2>
+            <ol className="mt-8 grid gap-4 md:grid-cols-3">
+              {[
+                ["1", "Start the trial", "Create an account. The 10-day Elite trial needs no card."],
+                ["2", "Add your voice or photo", "Upload a voice sample or a photo, then create your first twin post."],
+                ["3", "Review the draft", "Copy the post and publish it yourself. Videos take 15–60 minutes."],
+              ].map(([step, title, copy]) => (
+                <li key={step} className="marketing-card p-5">
+                  <p className="marketing-label">Step {step}</p>
+                  <h3 className="mt-3 text-xl font-semibold">{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--m-muted)]">{copy}</p>
+                </li>
+              ))}
+            </ol>
+            <button type="button" className="marketing-cta mt-8" onClick={startTrial}>
+              {trialLabel}
+            </button>
           </div>
         </section>
 
@@ -274,17 +340,15 @@ export default function Home() {
               {features.map((feature) => {
                 const Icon = feature.icon;
                 return (
-                  <article key={feature.title} className="border border-[var(--m-line)] bg-white p-5 sm:p-6">
+                  <article key={feature.title} className="marketing-card p-5 sm:p-6">
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-center gap-3">
                         <Icon className="h-5 w-5 text-[var(--m-twin)]" aria-hidden="true" />
                         <h3 className="text-xl font-semibold">{feature.title}</h3>
                       </div>
-                      {feature.comingSoon && (
-                        <span className="shrink-0 border border-[var(--m-line)] px-2 py-1 text-xs font-medium text-[var(--m-muted)]">
-                          Coming soon
-                        </span>
-                      )}
+                      <span className="shrink-0 border border-[var(--m-line)] px-2 py-1 text-xs font-medium text-[var(--m-muted)]">
+                        {feature.level}
+                      </span>
                     </div>
                     <p className="mt-3 text-sm leading-relaxed text-[var(--m-muted)] sm:text-base">
                       {feature.description}
@@ -295,6 +359,39 @@ export default function Home() {
                   </article>
                 );
               })}
+            </div>
+          </div>
+        </section>
+
+        <section className="scroll-mt-20 border-t border-[var(--m-line)] px-4 py-16 sm:py-24" id="demo">
+          <div className="mx-auto max-w-2xl">
+            <p className="marketing-label">Live draft</p>
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
+              See your AI twin in action
+            </h2>
+            <p className="mt-3 text-base text-[var(--m-muted)]">
+              Text posts come back in seconds. A talking video takes 15–60 minutes, and we email you when it is ready.
+            </p>
+            <div className="mt-8">
+              <AuthGate>
+                <div className="marketing-card p-4 sm:p-6">
+                  <GenerateWidget placeholder="Type a topic or paste a post..." />
+                </div>
+              </AuthGate>
+            </div>
+            <div className="mt-8">
+              <button type="button" className="marketing-cta" onClick={startTrial}>
+                {trialLabel}
+              </button>
+            </div>
+            <div className="mt-6">
+              <button
+                type="button"
+                onClick={() => setFeedbackOpen(true)}
+                className="text-sm font-medium underline underline-offset-4"
+              >
+                Got feedback? We&apos;d love to hear it.
+              </button>
             </div>
           </div>
         </section>
@@ -319,13 +416,13 @@ export default function Home() {
                 aria-label="Toggle yearly billing"
                 aria-pressed={billingPeriod === "yearly"}
                 onClick={() => setBillingPeriod(billingPeriod === "monthly" ? "yearly" : "monthly")}
-                className={`relative inline-flex h-7 w-12 items-center border border-[var(--m-ink)] ${
-                  billingPeriod === "yearly" ? "bg-[var(--m-cta)]" : "bg-white"
+                className={`relative inline-flex h-7 w-12 items-center border border-[var(--m-line)] ${
+                  billingPeriod === "yearly" ? "bg-[var(--m-twin)]" : "bg-[var(--m-card)]"
                 }`}
               >
                 <span
-                  className={`inline-block h-5 w-5 transition-transform ${
-                    billingPeriod === "yearly" ? "translate-x-6 bg-white" : "translate-x-1 bg-[var(--m-ink)]"
+                  className={`inline-block h-5 w-5 bg-[var(--m-ink)] transition-transform ${
+                    billingPeriod === "yearly" ? "translate-x-6" : "translate-x-1"
                   }`}
                 />
               </button>
@@ -338,17 +435,17 @@ export default function Home() {
               {pricing.map((plan) => (
                 <article
                   key={plan.tier}
-                  className={`flex h-full flex-col border bg-white p-5 sm:p-6 ${
-                    plan.highlight ? "border-[var(--m-ink)]" : "border-[var(--m-line)]"
+                  className={`marketing-card flex h-full flex-col p-5 sm:p-6 ${
+                    plan.highlight ? "border-[var(--m-twin)]" : ""
                   }`}
                 >
                   <div className="flex items-center justify-between gap-3">
                     <h3 className="text-xl font-semibold">{plan.tier}</h3>
                     {plan.highlight === "pro" && (
-                      <span className="text-xs font-medium text-[var(--m-cta)]">Most Popular</span>
+                      <span className="text-xs font-medium text-[var(--m-glow)]">Most Popular</span>
                     )}
                     {plan.highlight === "elite" && (
-                      <span className="text-xs font-medium text-[var(--m-cta)]">Best Value</span>
+                      <span className="text-xs font-medium text-[var(--m-glow)]">Best Value</span>
                     )}
                     {plan.isTrial && (
                       <span className="text-xs font-medium text-[var(--m-muted)]">No card required</span>
@@ -408,48 +505,94 @@ export default function Home() {
                 </article>
               ))}
             </div>
+            <button type="button" className="marketing-cta mt-8" onClick={startTrial}>
+              {trialLabel}
+            </button>
           </div>
         </section>
 
-        <section className="scroll-mt-20 border-t border-[var(--m-line)] px-4 py-16 sm:py-24" id="demo">
-          <div className="mx-auto max-w-2xl">
-            <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-              See your AI twin in action
-            </h2>
-            <p className="mt-3 text-base text-[var(--m-muted)]">
-              Text posts come back in seconds. A talking video takes 15–60 minutes, and we email you when it is ready.
-            </p>
-            <div className="mt-8">
-              <AuthGate>
-                <div className="dark border border-[var(--m-line)] bg-background p-4 text-foreground sm:p-6">
-                  <GenerateWidget placeholder="Type a topic or paste a post..." />
-                </div>
-              </AuthGate>
+        <section className="scroll-mt-20 border-t border-[var(--m-line)] px-4 py-16 sm:py-24" id="trust">
+          <div className="mx-auto max-w-6xl">
+            <p className="marketing-label">You stay in control</p>
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Your twin drafts. You decide.</h2>
+            <div className="mt-8 grid gap-4 md:grid-cols-2">
+              <article className="marketing-card p-5">
+                <h3 className="text-lg font-semibold">Will it post something off-brand?</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--m-muted)]">
+                  DoppelPod drafts a post. You copy it and decide whether to publish. Automatic posting is coming soon and is not live.
+                </p>
+              </article>
+              <article className="marketing-card p-5">
+                <h3 className="text-lg font-semibold">Who owns my content, likeness, and voice?</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--m-muted)]">
+                  You own your content, likeness, and voice. DoppelPod gets a limited license to process what you upload so the service can run.
+                </p>
+              </article>
+              <article className="marketing-card p-5">
+                <h3 className="text-lg font-semibold">Is my social account safe?</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--m-muted)]">
+                  DoppelPod does not connect to your social accounts and does not ask for social passwords. You publish the draft yourself.
+                </p>
+              </article>
+              <article className="marketing-card p-5">
+                <h3 className="text-lg font-semibold">Can I cancel or delete?</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--m-muted)]">
+                  You can cancel a paid plan. Cancellation takes effect at the end of the billing period. You can delete your account from the dashboard.
+                </p>
+              </article>
             </div>
-            <div className="mt-6 text-center">
-              <button
-                type="button"
-                onClick={() => setFeedbackOpen(true)}
-                className="text-sm font-medium text-[var(--m-ink)] underline underline-offset-4"
-              >
-                Got feedback? We&apos;d love to hear it.
-              </button>
+
+            <div className="marketing-card mt-8 border-[var(--m-twin)] p-6 sm:p-8">
+              <p className="marketing-label">Data protection</p>
+              <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Your data is yours</h2>
+              <ul className="mt-6 space-y-3 text-base leading-relaxed">
+                <li>We never sell or rent your personal data or content.</li>
+                <li>You own your content, likeness, and voice.</li>
+                <li>You can delete your account and data on request from the dashboard.</li>
+                <li>If DoppelPod is sold, merged, or acquired, data may transfer to the new owner, who must honor the Privacy Policy. You will be notified and can delete your data.</li>
+                <li>Voice samples are used to create a voice clone for your account. We do not sell that voice data.</li>
+              </ul>
+              <p className="mt-5 text-sm text-[var(--m-muted)]">
+                Read the <a href="/privacy" className="underline underline-offset-2">Privacy Policy</a> and <a href="/terms" className="underline underline-offset-2">Terms</a>.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section className="border-t border-[var(--m-line)] px-4 py-16 sm:py-20" id="faq">
+          <div className="mx-auto max-w-3xl">
+            <h2 className="text-3xl font-semibold tracking-tight">Questions before you start</h2>
+            <div className="mt-8 space-y-3">
+              {faqs.map((item) => (
+                <details key={item.q} className="marketing-card p-4">
+                  <summary className="cursor-pointer font-semibold">{item.q}</summary>
+                  <p className="mt-3 text-sm leading-relaxed text-[var(--m-muted)]">{item.a}</p>
+                </details>
+              ))}
             </div>
           </div>
         </section>
 
         <section className="px-4 py-16 sm:py-20">
-          <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 border border-[var(--m-line)] bg-white p-6 sm:flex-row sm:items-center sm:p-8">
+          <div className="marketing-card mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 p-6 sm:flex-row sm:items-center sm:p-8">
             <div>
-              <h2 className="text-2xl font-semibold tracking-tight">Start with a 10-day Elite trial</h2>
-              <p className="mt-2 text-sm text-[var(--m-muted)]">No card required.</p>
+              <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Start with a 10-day Elite trial</h2>
+              <p className="mt-2 text-sm text-[var(--m-muted)]">No card required. Your twin drafts. You stay in control.</p>
             </div>
             <button type="button" className="marketing-cta w-full sm:w-auto" onClick={startTrial}>
-              {user ? "Try Demo" : "Start 10-Day Elite Trial — Free"}
+              {trialLabel}
             </button>
           </div>
         </section>
       </main>
+
+      {!user && (
+        <div className="marketing-sticky">
+          <button type="button" className="marketing-cta w-full" onClick={startTrial}>
+            Start 10-Day Elite Trial — Free
+          </button>
+        </div>
+      )}
 
       <MarketingFooter />
 

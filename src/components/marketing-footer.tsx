@@ -7,20 +7,26 @@ export function MarketingFooter() {
         <div>
           <p className="text-lg font-semibold tracking-tight">DoppelPod</p>
           <p className="mt-2 max-w-sm text-sm leading-relaxed text-[var(--m-muted)]">
-            Clone your voice and draft posts in your style. Twin posts come back in seconds.
+            Your AI twin drafts posts in your style. You stay in control of what you publish.
           </p>
         </div>
         <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-[var(--m-muted)]">
           <Link href="/#features" className="hover:text-[var(--m-ink)]">Features</Link>
           <Link href="/#pricing" className="hover:text-[var(--m-ink)]">Pricing</Link>
           <Link href="/#demo" className="hover:text-[var(--m-ink)]">Demo</Link>
+          <Link href="/#trust" className="hover:text-[var(--m-ink)]">Trust</Link>
           <Link href="/terms" className="hover:text-[var(--m-ink)]">Terms</Link>
           <Link href="/privacy" className="hover:text-[var(--m-ink)]">Privacy</Link>
           <Link href="/cookie-policy" className="hover:text-[var(--m-ink)]">Cookies</Link>
         </div>
       </div>
       <div className="mx-auto mt-8 flex max-w-6xl flex-col gap-2 text-xs text-[var(--m-muted)] sm:flex-row sm:justify-between">
-        <p>Powered by Hapawire</p>
+        <p>
+          Built by{" "}
+          <a href="https://hapawire.com" className="underline underline-offset-2 hover:text-[var(--m-ink)]">
+            HapaWire
+          </a>
+        </p>
         <p>&copy; {new Date().getFullYear()} DoppelPod. All rights reserved.</p>
       </div>
     </footer>

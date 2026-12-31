@@ -1,24 +1,28 @@
 .marketing {
-  --m-bg: #f3f5f4;
-  --m-ink: #13201c;
-  --m-muted: #4a5853;
-  --m-card: #ffffff;
-  --m-line: #d3dcd8;
-  --m-cta: #be185d;
-  --m-cta-hover: #9d174d;
-  --m-twin: #0f5c56;
-  --m-booth: #13201c;
-  --m-booth-text: #f3f5f4;
-  --m-booth-muted: #c5d0cb;
+  --m-bg: #070814;
+  --m-ink: #f4f7ff;
+  --m-muted: #b7c0d9;
+  --m-card: #101428;
+  --m-line: #2a3358;
+  --m-cta: #f4f7ff;
+  --m-cta-ink: #070814;
+  --m-cta-hover: #d9e2ff;
+  --m-twin: #9b8cff;
+  --m-glow: #ff4d9a;
+  --m-booth: #0c1022;
+  --m-booth-text: #f4f7ff;
+  --m-booth-muted: #b7c0d9;
   background: var(--m-bg);
   color: var(--m-ink);
   min-height: 100vh;
+  position: relative;
 }
 
 .marketing a:focus-visible,
 .marketing button:focus-visible,
+.marketing summary:focus-visible,
 .marketing [tabindex]:focus-visible {
-  outline: 2px solid var(--m-cta);
+  outline: 2px solid var(--m-twin);
   outline-offset: 3px;
 }
 
@@ -27,8 +31,8 @@
   left: 1rem;
   top: -3rem;
   z-index: 80;
-  background: var(--m-ink);
-  color: var(--m-bg);
+  background: var(--m-cta);
+  color: var(--m-cta-ink);
   padding: 0.5rem 0.75rem;
 }
 
@@ -43,15 +47,17 @@
   min-height: 48px;
   padding: 0.75rem 1.25rem;
   background: var(--m-cta);
-  color: #fff;
-  font-weight: 600;
+  color: var(--m-cta-ink);
+  font-weight: 700;
   border: 0;
   cursor: pointer;
-  transition: background-color 180ms ease;
+  box-shadow: 0 0 0 1px rgba(155, 140, 255, 0.35), 0 0 28px rgba(155, 140, 255, 0.28);
+  transition: background-color 180ms ease, box-shadow 180ms ease;
 }
 
 .marketing-cta:hover {
   background: var(--m-cta-hover);
+  box-shadow: 0 0 0 1px rgba(255, 77, 154, 0.45), 0 0 32px rgba(255, 77, 154, 0.28);
 }
 
 .marketing-cta-secondary {
@@ -63,24 +69,67 @@
   background: transparent;
   color: var(--m-ink);
   font-weight: 600;
-  border: 1px solid var(--m-ink);
+  border: 1px solid var(--m-line);
   cursor: pointer;
-  transition: background-color 180ms ease, color 180ms ease;
+  transition: border-color 180ms ease, background-color 180ms ease;
 }
 
 .marketing-cta-secondary:hover {
-  background: var(--m-ink);
-  color: var(--m-bg);
+  border-color: var(--m-twin);
+  background: rgba(155, 140, 255, 0.08);
 }
 
-.marketing-booth {
-  background: var(--m-booth);
-  color: var(--m-booth-text);
+.marketing-grid {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(155, 140, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(155, 140, 255, 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
 }
 
-.marketing-booth .text-muted-foreground,
-.marketing-booth .text-foreground\/70 {
-  color: var(--m-booth-muted);
+.marketing-card {
+  background: linear-gradient(180deg, rgba(16, 20, 40, 0.96), rgba(10, 12, 26, 0.96));
+  border: 1px solid var(--m-line);
+  box-shadow: 0 0 0 1px rgba(155, 140, 255, 0.04);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.marketing-card:hover {
+  border-color: rgba(155, 140, 255, 0.55);
+  box-shadow: 0 0 24px rgba(155, 140, 255, 0.12);
+}
+
+.marketing-label {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--m-twin);
+}
+
+.marketing-sticky {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .marketing-sticky {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+    background: rgba(7, 8, 20, 0.94);
+    border-top: 1px solid var(--m-line);
+  }
+
+  .marketing-main {
+    padding-bottom: 5.5rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

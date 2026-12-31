@@ -21,6 +21,7 @@ const securityHeaders = [
       "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.stripe.com https://js.stripe.com https://vercel.live https://*.pusher.com wss://*.pusher.com wss://ws-us3.pusher.com",
       "frame-src https://js.stripe.com https://hooks.stripe.com https://vercel.live",
       "object-src 'none'",
+      "frame-ancestors 'none'",
       "base-uri 'self'",
       "form-action 'self'",
       "upgrade-insecure-requests",
